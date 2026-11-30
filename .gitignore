@@ -1,0 +1,25 @@
+# Compiled output
+*.class
+out/
+bin/
+build/
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# macOS
+.DS_Store
+
+# Logs / crash dumps
+*.log
+hs_err_pid*
+
+# Gitlet test sandbox and repositories created when running gitlet
+tests/testing/
+.gitlet/

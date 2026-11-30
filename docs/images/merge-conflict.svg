@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="382" viewBox="0 0 560 382" role="img" aria-label="gitlet: merging two branches with a conflict">
+<rect width="560" height="382" rx="10" fill="#1e1f29"/>
+<rect width="560" height="30" rx="10" fill="#2c2e3b"/><rect y="20" width="560" height="10" fill="#2c2e3b"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f56"/><circle cx="38" cy="15" r="6" fill="#ffbd2e"/><circle cx="58" cy="15" r="6" fill="#27c93f"/>
+<text x="280.0" y="20" fill="#9aa0b4" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="middle">gitlet: merging two branches with a conflict</text>
+<g font-family="Menlo,Consolas,DejaVu Sans Mono,monospace" font-size="14" xml:space="preserve">
+<text x="18" y="56"><tspan fill="#50fa7b">$</tspan><tspan fill="#f8f8f2"> gitlet checkout feature</tspan></text>
+<text x="18" y="76"><tspan fill="#50fa7b">$</tspan><tspan fill="#f8f8f2"> echo &quot;Hi from feature&quot; &gt; hello.txt</tspan></text>
+<text x="18" y="96"><tspan fill="#50fa7b">$</tspan><tspan fill="#f8f8f2"> gitlet add hello.txt</tspan></text>
+<text x="18" y="116"><tspan fill="#50fa7b">$</tspan><tspan fill="#f8f8f2"> gitlet commit &quot;Change greeting on feature&quot;</tspan></text>
+<text x="18" y="136"><tspan fill="#50fa7b">$</tspan><tspan fill="#f8f8f2"> gitlet checkout main</tspan></text>
+<text x="18" y="156"><tspan fill="#50fa7b">$</tspan><tspan fill="#f8f8f2"> echo &quot;Hi from main&quot; &gt; hello.txt</tspan></text>
+<text x="18" y="176"><tspan fill="#50fa7b">$</tspan><tspan fill="#f8f8f2"> gitlet add hello.txt</tspan></text>
+<text x="18" y="196"><tspan fill="#50fa7b">$</tspan><tspan fill="#f8f8f2"> gitlet commit &quot;Change greeting on main&quot;</tspan></text>
+<text x="18" y="216"><tspan fill="#50fa7b">$</tspan><tspan fill="#f8f8f2"> gitlet merge feature</tspan></text>
+<text x="18" y="236" fill="#ff79c6">Encountered a merge conflict.</text>
+<text x="18" y="256"><tspan fill="#50fa7b">$</tspan><tspan fill="#f8f8f2"> cat hello.txt</tspan></text>
+<text x="18" y="276" fill="#ff79c6">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</text>
+<text x="18" y="296" fill="#bdc3d6">Hi from main</text>
+<text x="18" y="316" fill="#ff79c6">=======</text>
+<text x="18" y="336" fill="#bdc3d6">Hi from feature</text>
+<text x="18" y="356" fill="#ff79c6">&gt;&gt;&gt;&gt;&gt;&gt;&gt;</text>
+</g></svg>
