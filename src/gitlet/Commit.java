@@ -63,7 +63,7 @@ public class Commit implements Serializable {
         this.commitID = Utils.sha1(Utils.serialize(this));
 
 
-        if (parentID.equals("")) {
+        if (!parentID.equals("")) {
             File parentCommit = Utils.join(Repository.FCOMMIT, parentID);
             Commit parent = Utils.readObject(parentCommit, Commit.class);
             this.blobs = parent.getBlobs(); //preserve previous hashmap

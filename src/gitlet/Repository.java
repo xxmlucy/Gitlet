@@ -351,7 +351,7 @@ public class Repository {
                 found = true;
             }
         }
-        if (found) {
+        if (!found) {
             System.out.println("Found no commit with that message.");
         }
     }

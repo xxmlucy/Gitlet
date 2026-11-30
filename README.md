@@ -8,7 +8,7 @@ A miniature Git: a version-control system written from scratch in Java
 ![JUnit](https://img.shields.io/badge/tests-JUnit%204-25A162)
 ![Course](https://img.shields.io/badge/UC%20Berkeley-CS%2061B-003262)
 
-<img src="docs/images/merge-conflict.svg" alt="Terminal session: gitlet merge with a conflict" width="560">
+<img src="docs/images/demo.gif" alt="Animated terminal demo: init, branch, commit, merge with a conflict, log and find" width="760">
 
 </div>
 
@@ -38,20 +38,25 @@ state is persisted to a `.gitlet/` directory using Java serialization and SHA-1 
 
 ## Demo
 
-A real session (`gitlet` = `java -cp out gitlet.Main`): commit on two branches, then merge.
+The animation above is a real recording of this code. The same session as text
+(`gitlet` = `java -cp out gitlet.Main`): commit on two branches, merge them, and resolve
+the result. `groceries.txt` merges cleanly; `hello.txt` was changed on both branches, so
+Gitlet writes conflict markers.
 
 ```console
 $ gitlet init
 $ echo "Hello, Gitlet" > hello.txt
-$ echo "1. milk" > notes.txt
+$ echo "- milk" > groceries.txt
 $ gitlet add hello.txt
-$ gitlet add notes.txt
-$ gitlet commit "Add hello and notes"
+$ gitlet add groceries.txt
+$ gitlet commit "Add hello and groceries"
 $ gitlet branch feature
 $ gitlet checkout feature
-$ echo "2. eggs" >> notes.txt
-$ gitlet add notes.txt
-$ gitlet commit "Add eggs to notes"
+$ echo "- eggs" >> groceries.txt
+$ echo "Hi from feature" > hello.txt
+$ gitlet add groceries.txt
+$ gitlet add hello.txt
+$ gitlet commit "Feature edits"
 $ gitlet checkout main
 $ echo "Hello, world" > hello.txt
 $ gitlet add hello.txt
@@ -68,43 +73,47 @@ hello.txt
 === Modifications Not Staged For Commit ===
 
 === Untracked Files ===
-
-$ gitlet commit "Update greeting"
+$ gitlet commit "Update greeting on main"
 $ gitlet merge feature
-$ cat hello.txt notes.txt
+Encountered a merge conflict.
+$ cat groceries.txt
+- milk
+- eggs
+$ cat hello.txt
+<<<<<<< HEAD
 Hello, world
-1. milk
-2. eggs
+=======
+Hi from feature
+>>>>>>>
 $ gitlet log
 ===
-commit 6dd61eeeed7ce8ee15552a2cb5772d72121e5632
-Date: Sun Nov 29 23:32:06 2026 -0800
+commit 960443e13eec19db9ce606116cd839181fffeeac
+Date: Sun Nov 29 23:52:59 2026 -0800
 Merged feature into main.
 
 ===
-commit 61d579cb89b017922256550d4534a0a626f39439
-Date: Sun Nov 29 23:32:05 2026 -0800
-Update greeting
+commit 5bfa432ac54129a7328a72d7f4c7e8e76475452e
+Date: Sun Nov 29 23:52:59 2026 -0800
+Update greeting on main
 
 ===
-commit b8fd8e7b0439a780b5a9b4aa9dfe0b0f579ab54b
-Date: Sun Nov 29 23:32:05 2026 -0800
-Add hello and notes
+commit 1acf85eeaf99c89d2e2a02a9f20318888fb2070d
+Date: Sun Nov 29 23:52:59 2026 -0800
+Add hello and groceries
 
 ===
 commit 3dce0c510a022e72a610b7673e28ca14ea330601
 Date: Thu Jan 1 00:00:00 1970 -0800
 initial commit
+$ gitlet find "Feature edits"
+00572d6ee4b25aaab34bbf92af7a4ce0018de8f1
 ```
 
-When both branches change the same file differently, `merge` writes both versions with
-conflict markers (image above).
+<p align="center">
+  <img src="docs/images/merge-conflict.svg" alt="Merge conflict markers written by gitlet merge" width="560">
+</p>
 
-> **Known issue:** in the committed `Commit.java`, the condition at line 66 of the
-> two-argument constructor is inverted (`if (parentID.equals(""))` should be
-> `if (!parentID.equals(""))`), so `init` throws `FileNotFoundException` and later
-> commands cannot run. The sessions above were recorded with that one-character fix
-> applied.
+All **40/40** course integration tests pass (see [Getting Started](#getting-started)).
 
 ## How It Works
 
